@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { useTypewriter } from "./useTypewriter";
+import CharacterImage from "./CharacterImage";
 
 // three.js loads only in the browser, after the page is interactive
 const CharacterScene = dynamic(() => import("./three/CharacterScene"), {
@@ -73,6 +74,9 @@ export default function Hero() {
   const onReady = useCallback(() => setSceneVisible(true), []);
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(true);
+  // use the image character; fall back to the code-built 3D character if the image is missing
+  const [useImage, setUseImage] = useState(true);
+  const onImageError = useCallback(() => setUseImage(false), []);
 
   // pause the 3D render loop when the hero is scrolled out of view
   useEffect(() => {
@@ -87,19 +91,18 @@ export default function Hero() {
 
   useEffect(() => {
     const t = setTimeout(() => setShowPills(true), 400);
+    return () => clearTimeout(t);
+  }, []);
+
+  // only download three.js if the image character is unavailable
+  useEffect(() => {
+    if (useImage) return;
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const start = () => setScene({ reduced });
-    const id =
-      "requestIdleCallback" in window
-        ? window.requestIdleCallback(start, { timeout: 1200 })
-        : (setTimeout(start, 300) as unknown as number);
-    return () => {
-      clearTimeout(t);
-      if ("cancelIdleCallback" in window) window.cancelIdleCallback(id);
-    };
-  }, []);
+    const id = setTimeout(() => setScene({ reduced }), 0);
+    return () => clearTimeout(id);
+  }, [useImage]);
 
   const copyEmail = async () => {
     try {
@@ -127,18 +130,26 @@ export default function Hero() {
         className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#0b0620,transparent)]"
       />
 
-      {/* 3D character */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-[1200ms] ${sceneVisible ? "opacity-100" : "opacity-0"}`}
-      >
-        {scene && (
-          <Scene3D reduced={scene.reduced} active={inView} onReady={onReady} />
-        )}
-      </div>
+      {/* character: image version, or 3D fallback */}
+      {useImage ? (
+        <CharacterImage onError={onImageError} />
+      ) : (
+        <div
+          className={`absolute inset-0 transition-opacity duration-[1200ms] ${sceneVisible ? "opacity-100" : "opacity-0"}`}
+        >
+          {scene && (
+            <Scene3D
+              reduced={scene.reduced}
+              active={inView}
+              onReady={onReady}
+            />
+          )}
+        </div>
+      )}
 
       {/* hint */}
       <p className="pointer-events-none absolute right-6 bottom-6 z-10 hidden font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase md:block">
-        Move your mouse · click me
+        Move your mouse · click him
       </p>
 
       <div className="pointer-events-none relative z-10 max-w-xl">
