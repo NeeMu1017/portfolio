@@ -52,14 +52,18 @@ export const profile = {
   },
 
   /**
-   * Hero character image (transparent background) in /public.
-   * If the file is missing, the site falls back to the built-in 3D character.
+   * Hero character: a 360° turntable sprite (all frames in one transparent image in /public).
+   * The mouse scrubs through the frames. If the file is missing, the built-in 3D character is shown.
    */
   heroCharacter: {
-    image: "/character.webp",
-    alt: "Cartoon 3D portrait of Nirmal Patel in a coral hoodie",
+    sprite: "/turntable.webp",
+    frames: 59, // number of frames in the sprite (one full 360° turn)
+    columns: 10, // frames per row in the sprite
+    frameWidth: 198,
+    frameHeight: 544,
+    alt: "Cartoon 3D character of Nirmal Patel in a coral hoodie, turning to follow your mouse",
     greeting: "Hi! I'm Nirmal 👋",
-    clickLines: ["Hi there! 👋", "Physics + code = me ⚛️", "Let's build something!", "Click again 😄"],
+    clickLines: ["Hi there! 👋", "Physics + code = me ⚛️", "Let's build something!", "Wheee! 🌀"],
   },
 
   /** Floating card in the hero */

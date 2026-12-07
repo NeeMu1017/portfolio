@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/profile";
 import { useTypewriter } from "./useTypewriter";
-import CharacterImage from "./CharacterImage";
+import CharacterTurntable from "./CharacterTurntable";
 
 // three.js loads only in the browser, after the page is interactive
 const CharacterScene = dynamic(() => import("./three/CharacterScene"), {
@@ -132,7 +132,7 @@ export default function Hero() {
 
       {/* character: image version, or 3D fallback */}
       {useImage ? (
-        <CharacterImage onError={onImageError} />
+        <CharacterTurntable onError={onImageError} />
       ) : (
         <div
           className={`absolute inset-0 transition-opacity duration-[1200ms] ${sceneVisible ? "opacity-100" : "opacity-0"}`}
@@ -149,7 +149,7 @@ export default function Hero() {
 
       {/* hint */}
       <p className="pointer-events-none absolute right-6 bottom-6 z-10 hidden font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase md:block">
-        Move your mouse · click him
+        Move your mouse · click to spin
       </p>
 
       <div className="pointer-events-none relative z-10 max-w-xl">
