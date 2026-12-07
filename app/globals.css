@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050b1a;
+  --bg-soft: #0a1530;
+  --line: rgba(120, 170, 255, 0.14);
+  --text: #e6eefc;
+  --muted: #93a4c3;
+  --accent: #22d3ee;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-space);
+  --font-mono: var(--font-jet);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: radial-gradient(ellipse at top, #0c1d44 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  font-family: var(--font-space), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Readable glass panel used over the (future) 3D scene */
+.panel {
+  background: rgba(10, 21, 48, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

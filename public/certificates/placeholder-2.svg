@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#0a1530"/>
+  <rect x="30" y="30" width="740" height="540" fill="none" stroke="#22d3ee" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="12 10"/>
+  <text x="400" y="280" text-anchor="middle" font-family="sans-serif" font-size="40" fill="#e6eefc">Certificate 2</text>
+  <text x="400" y="330" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#93a4c3">Replace with your image in /public/certificates</text>
+</svg>
