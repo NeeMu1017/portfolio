@@ -29,15 +29,16 @@ export default function SceneLoader() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
-      {/* Static glow so the page looks good before (or without) WebGL */}
-      <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_75%_30%,rgba(34,211,238,0.12),transparent_70%),radial-gradient(50%_60%_at_10%_90%,rgba(59,130,246,0.12),transparent_70%)]" />
+      {/* Pastel sky + sun glow (also shown before / without WebGL) */}
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#c7d2fe_0%,#ddd6fe_30%,#fbcfe8_65%,#fed7aa_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(40%_35%_at_80%_20%,rgba(255,255,255,0.75),transparent_70%)]" />
       {config && (
         <div className={`absolute inset-0 transition-opacity duration-[1500ms] ${visible ? "opacity-100" : "opacity-0"}`}>
           <Scene {...config} onReady={() => setVisible(true)} />
         </div>
       )}
-      {/* Vignette keeps text readable on top of the particles */}
-      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_50%,transparent_40%,rgba(3,8,23,0.85)_100%)]" />
+      {/* Soft wash on the left keeps text readable over the 3D */}
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(251,248,255,0.55)_0%,rgba(251,248,255,0.15)_45%,transparent_65%)]" />
     </div>
   );
 }

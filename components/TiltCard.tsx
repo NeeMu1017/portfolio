@@ -5,7 +5,7 @@ import { useRef, type CSSProperties, type ReactNode } from "react";
 type Props = {
   children: ReactNode;
   className?: string;
-  /** Glow colour for the border highlight (defaults to cyan) */
+  /** Glow colour for the border highlight (defaults to the accent colour) */
   glow?: string;
   max?: number;
   style?: CSSProperties;

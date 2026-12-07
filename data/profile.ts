@@ -45,6 +45,20 @@ export const profile = {
     lines: ["measure()", "analyse()", "build()"],
   },
 
+  /**
+   * 3D cartoon avatar (hero). Change colours / options to look more like you.
+   * hairStyle: "short" | "spiky" | "side"
+   */
+  avatar: {
+    skin: "#c98a63",
+    hair: "#1c1410",
+    hairStyle: "side",
+    eyes: "#2a1a10",
+    beard: false,
+    glasses: false,
+    shirt: "#8b5cf6",
+  },
+
   /** Giant moving words behind the hero */
   marquee: ["Physics", "Full Stack", "Data Accuracy", "Measurement", "React & Next.js", "Error Analysis"],
 

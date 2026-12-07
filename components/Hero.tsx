@@ -53,12 +53,12 @@ export default function Hero() {
     <section
       ref={root}
       id="top"
-      className="relative flex min-h-svh items-center overflow-hidden px-5 pt-28 pb-24 sm:px-8"
+      className="relative flex min-h-svh items-start overflow-hidden px-5 pt-[18.5rem] pb-24 sm:px-8 md:items-center md:pt-28"
     >
       {/* Giant outlined marquee behind everything */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[58%] -translate-y-1/2 select-none md:top-1/2"
+        className="pointer-events-none absolute inset-x-0 top-[62%] -translate-y-1/2 select-none md:top-[74%]"
       >
         <div className="marquee-track flex w-max whitespace-nowrap" style={{ ["--marquee-speed" as string]: "60s" }}>
           {words.map((w, i) => (
@@ -121,9 +121,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Floating glass "hologram" card next to the 3D atom */}
+        {/* Floating glass "hologram" card next to the 3D scene */}
         <div data-hero className="hidden justify-end md:flex">
-          <div className="panel float w-72 translate-y-10 p-5 shadow-[0_30px_80px_-20px_rgba(34,211,238,0.35)]">
+          <div className="panel float w-72 translate-y-10 p-5 shadow-[0_30px_80px_-20px_rgba(124,58,237,0.4)]">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />

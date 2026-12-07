@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #030817;
-  --bg-soft: #0a1530;
-  --line: rgba(120, 170, 255, 0.14);
-  --text: #e8f0ff;
-  --muted: #8fa1c2;
-  --accent: #22d3ee;
-  --accent-2: #3b82f6;
+  /* Dreamy pastel sky theme */
+  --bg: #fbf8ff;
+  --bg-soft: #efe8ff;
+  --line: rgba(91, 33, 182, 0.14);
+  --text: #1f1645;
+  --muted: #5d5683;
+  --accent: #7c3aed;
+  --accent-2: #ec4899;
 }
 
 @theme inline {
@@ -28,7 +29,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: linear-gradient(180deg, #c7d2fe 0%, #ddd6fe 30%, #fbcfe8 65%, #fed7aa 100%) fixed;
   color: var(--text);
   font-family: var(--font-space), system-ui, sans-serif;
   overflow-x: hidden;
@@ -60,21 +61,22 @@ html.lenis body {
   line-height: 0.95;
 }
 .text-gradient {
-  background: linear-gradient(100deg, #ffffff 10%, #a5f3fc 45%, var(--accent) 70%, var(--accent-2) 100%);
+  background: linear-gradient(100deg, #3b0764 0%, var(--accent) 45%, var(--accent-2) 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(165, 243, 252, 0.22);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.75);
 }
 
 /* ---------- Surfaces ---------- */
 .panel {
-  background: linear-gradient(160deg, rgba(14, 28, 62, 0.72), rgba(6, 14, 34, 0.62));
-  border: 1px solid var(--line);
-  border-radius: 1.25rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 50px -20px rgba(91, 33, 182, 0.25);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
