@@ -16,21 +16,21 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(180deg, #c7d2fe 0%, #ddd6fe 35%, #fbcfe8 75%, #fed7aa 100%)",
-          color: "#1f1645",
+          background: "radial-gradient(circle at 70% 40%, #6d4aff 0%, #3a1f8f 40%, #0b0620 80%)",
+          color: "#f5f3ff",
         }}
       >
-        <div style={{ fontSize: 28, color: "#7c3aed", letterSpacing: 6 }}>
+        <div style={{ fontSize: 28, color: "#ff7a59", letterSpacing: 6 }}>
           PHYSICS × CODE
         </div>
         <div style={{ fontSize: 88, fontWeight: 700, marginTop: 20 }}>{profile.name}</div>
-        <div style={{ fontSize: 36, color: "#5d5683", marginTop: 16 }}>{profile.title}</div>
+        <div style={{ fontSize: 36, color: "#b3abd6", marginTop: 16 }}>{profile.title}</div>
         <div
           style={{
             marginTop: 48,
             width: 160,
             height: 6,
-            background: "#ec4899",
+            background: "#ff7a59",
             borderRadius: 3,
           }}
         />

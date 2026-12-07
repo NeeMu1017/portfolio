@@ -9,7 +9,7 @@ export default function About() {
     <Section id="about" heading={profile.sections.about}>
       <div className="grid gap-12 md:grid-cols-[1.5fr_1fr] md:gap-16">
         <div>
-          <p data-reveal className="display text-3xl leading-[1.2] text-text sm:text-4xl">
+          <p data-reveal className="display text-3xl leading-[1.2] tracking-[-0.02em] text-text sm:text-4xl">
             {lead}
           </p>
           <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted">

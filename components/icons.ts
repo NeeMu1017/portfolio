@@ -33,23 +33,23 @@ import {
 /** Skill logos + brand colours. Keys match `icon` in data/profile.ts. */
 export const skillIcons: Record<string, { Icon: IconType; color: string }> = {
   react: { Icon: SiReact, color: "#61DAFB" },
-  nextjs: { Icon: SiNextdotjs, color: "#111827" },
+  nextjs: { Icon: SiNextdotjs, color: "#FFFFFF" },
   angular: { Icon: SiAngular, color: "#F0365A" },
   html: { Icon: SiHtml5, color: "#E34F26" },
   css: { Icon: SiCss, color: "#8B5CF6" },
-  javascript: { Icon: SiJavascript, color: "#E0B400" },
+  javascript: { Icon: SiJavascript, color: "#F7DF1E" },
   nodejs: { Icon: SiNodedotjs, color: "#5FA04E" },
   sql: { Icon: TbSql, color: "#4FA3E0" },
   mongodb: { Icon: SiMongodb, color: "#47A248" },
   git: { Icon: SiGit, color: "#F05032" },
-  github: { Icon: SiGithub, color: "#111827" },
+  github: { Icon: SiGithub, color: "#FFFFFF" },
   cplusplus: { Icon: SiCplusplus, color: "#659AD2" },
   ai: { Icon: LuBrainCircuit, color: "#A78BFA" },
-  detail: { Icon: LuScanSearch, color: "#7C3AED" },
-  accuracy: { Icon: LuCrosshair, color: "#7C3AED" },
-  problem: { Icon: LuSparkles, color: "#7C3AED" },
-  records: { Icon: LuNotebookPen, color: "#7C3AED" },
-  team: { Icon: LuUsers, color: "#7C3AED" },
+  detail: { Icon: LuScanSearch, color: "#FF7A59" },
+  accuracy: { Icon: LuCrosshair, color: "#FF7A59" },
+  problem: { Icon: LuSparkles, color: "#FF7A59" },
+  records: { Icon: LuNotebookPen, color: "#FF7A59" },
+  team: { Icon: LuUsers, color: "#FF7A59" },
 };
 
 /** Icons for the physics knowledge cards. */

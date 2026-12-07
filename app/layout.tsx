@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile";
 import SmoothScroll from "@/components/SmoothScroll";
-import SceneLoader from "@/components/three/SceneLoader";
 import "./globals.css";
 
 // Self-hosted fonts from @fontsource (no Google Fonts call at build time)
+// Inter Tight: free, Helvetica-like
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  src: "../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2",
   variable: "--font-space",
-  weight: "300 700",
+  weight: "100 900",
   display: "swap",
 });
 const serif = localFont({
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ddd6fe",
+  themeColor: "#0b0620",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -81,7 +81,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')",
           }}
         />
-        <SceneLoader />
         <SmoothScroll />
         {children}
       </body>

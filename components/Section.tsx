@@ -19,7 +19,7 @@ export default function Section({ id, heading, children }: Props) {
           {heading.eyebrow}
         </p>
         <h2 data-reveal className="display mt-6 text-5xl sm:text-6xl md:text-7xl">
-          {heading.title} <em className="text-gradient pr-2">{heading.accent}</em>
+          {heading.title} <span className="text-gradient pr-1">{heading.accent}</span>
         </h2>
         <div className="mt-14 md:mt-20">{children}</div>
       </div>

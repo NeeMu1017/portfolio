@@ -47,7 +47,7 @@ export default function Skills() {
               {group.skills.map((skill) => {
                 const meta = skillIcons[skill.icon];
                 const Icon = meta?.Icon;
-                const color = meta?.color ?? "#7c3aed";
+                const color = meta?.color ?? "#ff7a59";
                 return (
                   <li key={skill.name} data-reveal>
                     <TiltCard

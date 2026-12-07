@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  /* Dreamy pastel sky theme */
-  --bg: #fbf8ff;
-  --bg-soft: #efe8ff;
-  --line: rgba(91, 33, 182, 0.14);
-  --text: #1f1645;
-  --muted: #5d5683;
-  --accent: #7c3aed;
-  --accent-2: #ec4899;
+  /* Studio theme: deep violet night + warm coral */
+  --bg: #0b0620;
+  --bg-soft: #1a1040;
+  --line: rgba(196, 181, 253, 0.16);
+  --text: #f5f3ff;
+  --muted: #b3abd6;
+  --accent: #ff7a59;
+  --accent-2: #a78bfa;
 }
 
 @theme inline {
@@ -29,7 +29,11 @@ html {
 }
 
 body {
-  background: linear-gradient(180deg, #c7d2fe 0%, #ddd6fe 30%, #fbcfe8 65%, #fed7aa 100%) fixed;
+  background:
+    radial-gradient(60% 40% at 85% 20%, rgba(109, 74, 255, 0.18), transparent 70%),
+    radial-gradient(50% 40% at 10% 70%, rgba(255, 122, 89, 0.1), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-space), system-ui, sans-serif;
   overflow-x: hidden;
@@ -55,28 +59,28 @@ html.lenis body {
 @layer components {
 /* ---------- Typography ---------- */
 .display {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.95;
+  font-family: var(--font-space), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
 }
 .text-gradient {
-  background: linear-gradient(100deg, #3b0764 0%, var(--accent) 45%, var(--accent-2) 90%);
+  background: linear-gradient(100deg, #ffd7c9 0%, var(--accent) 45%, var(--accent-2) 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.75);
+  -webkit-text-stroke: 1px rgba(196, 181, 253, 0.25);
 }
 
 /* ---------- Surfaces ---------- */
 .panel {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.45));
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(160deg, rgba(40, 26, 92, 0.6), rgba(20, 12, 50, 0.5));
+  border: 1px solid var(--line);
   border-radius: 1.5rem;
-  box-shadow: 0 20px 50px -20px rgba(91, 33, 182, 0.25);
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
