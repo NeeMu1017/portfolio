@@ -299,12 +299,14 @@ function Particles({
     pos.needsUpdate = true;
 
     // Group placement: atom sits to the right of the hero text on desktop
+    // (scaled to the visible width so it never gets cut off on tablets / small laptops)
     const g = group.current!;
-    const atomX = narrow ? 0.6 : 2.9;
+    const vw = state.viewport.getCurrentViewport(state.camera, [0, 0, 0]).width;
+    const atomScale = narrow ? 0.62 : Math.min(0.95, vw / 12.5);
+    const atomX = narrow ? 0.6 : Math.min(2.9, vw * 0.5 - 2.5 * atomScale);
     const atomY = narrow ? 2.6 : 0.55;
     g.position.x = lerp(atomX, 0, toWave);
     g.position.y = lerp(atomY, 0, toWave);
-    const atomScale = narrow ? 0.62 : 0.95;
     g.scale.setScalar(lerp(atomScale, 1, toWave));
     g.rotation.x = lerp(0.25, 0, toWave) + toNet * Math.sin(t * 0.15) * 0.15;
     g.rotation.y = lerp(Math.sin(t * 0.3) * 0.25, 0, toWave) + toNet * t * 0.04;
