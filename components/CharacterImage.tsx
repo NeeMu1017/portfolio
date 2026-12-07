@@ -19,6 +19,13 @@ export default function CharacterImage({ onError }: { onError: () => void }) {
   const [jumpKey, setJumpKey] = useState(0);
   const clicks = useRef(0);
   const hideTimer = useRef<number | undefined>(undefined);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // the image can fail before React attaches onError (server-rendered <img>), so check on mount too
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) onError();
+  }, [onError]);
 
   // greet once on load
   useEffect(() => {
@@ -111,6 +118,7 @@ export default function CharacterImage({ onError }: { onError: () => void }) {
             <div className="char-breathe relative h-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                ref={imgRef}
                 src={c.image}
                 alt={c.alt}
                 onError={onError}
