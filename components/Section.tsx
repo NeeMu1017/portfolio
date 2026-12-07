@@ -2,19 +2,26 @@ import type { ReactNode } from "react";
 
 type Props = {
   id: string;
-  eyebrow: string;
-  title: string;
+  heading: { eyebrow: string; title: string; accent: string };
   children: ReactNode;
 };
 
-/** Shared wrapper: consistent spacing + heading for every section. */
-export default function Section({ id, eyebrow, title, children }: Props) {
+/** Shared wrapper: consistent spacing + editorial heading for every section. */
+export default function Section({ id, heading, children }: Props) {
   return (
-    <section id={id} className="scroll-mt-24 px-5 py-24 sm:px-8 md:py-32">
+    <section id={id} className="relative scroll-mt-24 px-5 py-28 sm:px-8 md:py-40">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent">{eyebrow}</p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-        <div className="mt-12">{children}</div>
+        <p
+          data-reveal
+          className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-accent"
+        >
+          <span className="h-px w-10 bg-accent/60" />
+          {heading.eyebrow}
+        </p>
+        <h2 data-reveal className="display mt-6 text-5xl sm:text-6xl md:text-7xl">
+          {heading.title} <em className="text-gradient pr-2">{heading.accent}</em>
+        </h2>
+        <div className="mt-14 md:mt-20">{children}</div>
       </div>
     </section>
   );

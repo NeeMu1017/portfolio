@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050b1a;
+  --bg: #030817;
   --bg-soft: #0a1530;
   --line: rgba(120, 170, 255, 0.14);
-  --text: #e6eefc;
-  --muted: #93a4c3;
+  --text: #e8f0ff;
+  --muted: #8fa1c2;
   --accent: #22d3ee;
+  --accent-2: #3b82f6;
 }
 
 @theme inline {
@@ -16,19 +17,21 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
   --font-sans: var(--font-space);
   --font-mono: var(--font-jet);
+  --font-display: var(--font-serif);
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg);
 }
 
 body {
-  background: radial-gradient(ellipse at top, #0c1d44 0%, var(--bg) 55%) fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-space), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -36,23 +39,181 @@ body {
   color: var(--bg);
 }
 
-/* Readable glass panel used over the (future) 3D scene */
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+/* ---------- Typography ---------- */
+.display {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 10%, #a5f3fc 45%, var(--accent) 70%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(165, 243, 252, 0.22);
+}
+
+/* ---------- Surfaces ---------- */
 .panel {
-  background: rgba(10, 21, 48, 0.62);
+  background: linear-gradient(160deg, rgba(14, 28, 62, 0.72), rgba(6, 14, 34, 0.62));
   border: 1px solid var(--line);
-  border-radius: 1rem;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Card with a glow that follows the mouse (set --mx / --my from JS) */
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+.glow-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow, var(--accent)),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.glow-card:hover::before {
+  opacity: 1;
+}
+}
+
+/* ---------- Motion ---------- */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+  will-change: transform;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Elements revealed by GSAP start hidden only when JS + motion are on */
+.js-motion [data-reveal] {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero intro: letters start below their mask, other bits start hidden */
+.js-motion [data-char] {
+  transform: translateY(110%);
+}
+.js-motion [data-hero] {
+  opacity: 0;
+}
+
+@keyframes wiggle {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }

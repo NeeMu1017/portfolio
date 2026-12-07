@@ -31,17 +31,42 @@ export type Certificate = {
 };
 
 export const profile = {
+  greeting: "Hi, I'm",
   name: "Nirmal Patel",
   title: "B.Sc Physics Graduate | Technical & Data Professional",
   tagline:
     "Measuring carefully, analysing honestly and building with code — where physics meets software.",
   resumeUrl: "/resume.pdf",
 
+  /** Floating card in the hero */
+  heroCard: {
+    hello: "Hello there, visitor",
+    status: "Open to work",
+    lines: ["measure()", "analyse()", "build()"],
+  },
+
+  /** Giant moving words behind the hero */
+  marquee: ["Physics", "Full Stack", "Data Accuracy", "Measurement", "React & Next.js", "Error Analysis"],
+
   site: {
-    url: "https://nirmal-patel.vercel.app", // update after your first Vercel deploy
+    url: "https://portfolio-pi-henna-50.vercel.app", // your live Vercel URL
     description:
       "Portfolio of Nirmal Patel — B.Sc Physics graduate and Full Stack Developer combining measurement, data accuracy and modern web development.",
   },
+
+  /** Section headings: eyebrow + title + italic accent words */
+  sections: {
+    about: { eyebrow: "01 · About", title: "A physicist who", accent: "writes code" },
+    physics: { eyebrow: "02 · Knowledge", title: "Physics &", accent: "measurement" },
+    skills: { eyebrow: "03 · Skills", title: "Tools I", accent: "work with" },
+    experience: { eyebrow: "04 · Experience", title: "Where I've", accent: "worked" },
+    certificates: { eyebrow: "05 · Certificates", title: "Proof of", accent: "learning" },
+    education: { eyebrow: "06 · Education", title: "Where I", accent: "studied" },
+    contact: { eyebrow: "07 · Contact", title: "Let's build something", accent: "precise." },
+  },
+
+  contactIntro:
+    "Open to roles that combine physics, data accuracy and software. The quickest way to reach me is email.",
 
   about: [
     "I am a Physics graduate with a strong base in measurement, error analysis, electricity, heat and optics, plus 3+ years of experience as a Full Stack Developer.",
@@ -57,34 +82,42 @@ export const profile = {
 
   physics: [
     {
+      icon: "ruler",
       title: "SI Units & Measurement Standards",
       description: "Base and derived units, conversions and traceable measurement standards.",
     },
     {
+      icon: "target",
       title: "Accuracy, Precision & Least Count",
       description: "Reading instruments correctly and knowing the limits of every measurement.",
     },
     {
+      icon: "sigma",
       title: "Errors & Error Analysis",
       description: "Systematic and random errors, propagation of uncertainty and significant figures.",
     },
     {
+      icon: "thermometer",
       title: "Pressure, Temperature & Heat",
       description: "Thermal properties, heat transfer and pressure measurement in practice.",
     },
     {
+      icon: "zap",
       title: "Electricity",
       description: "Voltage, current and resistance — Ohm's law, circuits and measuring instruments.",
     },
     {
+      icon: "cpu",
       title: "Electronics Basics & Sensors",
       description: "Basic components and how sensors turn physical quantities into signals.",
     },
     {
+      icon: "eye",
       title: "Optics & Light",
       description: "Reflection, refraction, lenses and the behaviour of light.",
     },
     {
+      icon: "chart",
       title: "Readings, Graphs & Lab Reports",
       description: "Recording observations cleanly, plotting graphs and writing clear reports.",
     },

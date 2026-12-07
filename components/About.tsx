@@ -1,22 +1,32 @@
 import Section from "./Section";
+import TiltCard from "./TiltCard";
 import { profile } from "@/data/profile";
 
 export default function About() {
+  const [lead, ...rest] = profile.about;
+
   return (
-    <Section id="about" eyebrow="01 · About" title="A physicist who writes code">
-      <div className="grid gap-8 md:grid-cols-[1.6fr_1fr]">
-        <div className="panel space-y-4 p-6 text-muted sm:p-8">
-          {profile.about.map((para) => (
-            <p key={para} className="leading-relaxed">
-              {para}
-            </p>
-          ))}
+    <Section id="about" heading={profile.sections.about}>
+      <div className="grid gap-12 md:grid-cols-[1.5fr_1fr] md:gap-16">
+        <div>
+          <p data-reveal className="display text-3xl leading-[1.2] text-text sm:text-4xl">
+            {lead}
+          </p>
+          <div className="mt-8 space-y-4 text-lg leading-relaxed text-muted">
+            {rest.map((para) => (
+              <p key={para} data-reveal>
+                {para}
+              </p>
+            ))}
+          </div>
         </div>
-        <ul className="grid gap-4">
+        <ul className="grid content-start gap-4">
           {profile.highlights.map((h) => (
-            <li key={h.label} className="panel p-5">
-              <p className="text-2xl font-bold text-accent">{h.value}</p>
-              <p className="mt-1 text-sm text-muted">{h.label}</p>
+            <li key={h.label} data-reveal>
+              <TiltCard className="panel p-6">
+                <p className="display text-5xl text-gradient">{h.value}</p>
+                <p className="mt-2 font-mono text-xs uppercase tracking-widest text-muted">{h.label}</p>
+              </TiltCard>
             </li>
           ))}
         </ul>

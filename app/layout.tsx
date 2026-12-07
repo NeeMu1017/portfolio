@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile";
+import SmoothScroll from "@/components/SmoothScroll";
+import SceneLoader from "@/components/three/SceneLoader";
 import "./globals.css";
 
 // Self-hosted fonts from @fontsource (no Google Fonts call at build time)
@@ -8,6 +10,21 @@ const sans = localFont({
   src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
   variable: "--font-space",
   weight: "300 700",
+  display: "swap",
+});
+const serif = localFont({
+  src: [
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      style: "normal",
+    },
+    {
+      path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+      style: "italic",
+    },
+  ],
+  variable: "--font-serif",
+  weight: "400",
   display: "swap",
 });
 const mono = localFont({
@@ -51,8 +68,23 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} antialiased`}>
-      <body className="min-h-screen">{children}</body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${sans.variable} ${serif.variable} ${mono.variable} antialiased`}
+    >
+      <body className="min-h-screen">
+        {/* Adds .js-motion before paint so reveal targets start hidden only when JS runs */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')",
+          }}
+        />
+        <SceneLoader />
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
