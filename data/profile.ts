@@ -51,6 +51,17 @@ export const profile = {
     ],
   },
 
+  /**
+   * Hero character image (transparent background) in /public.
+   * If the file is missing, the site falls back to the built-in 3D character.
+   */
+  heroCharacter: {
+    image: "/character.webp",
+    alt: "Cartoon 3D portrait of Nirmal Patel in a coral hoodie",
+    greeting: "Hi! I'm Nirmal 👋",
+    clickLines: ["Hi there! 👋", "Physics + code = me ⚛️", "Let's build something!", "Click again 😄"],
+  },
+
   /** Floating card in the hero */
   heroCard: {
     hello: "Hello there, visitor",
