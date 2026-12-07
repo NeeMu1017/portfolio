@@ -38,6 +38,19 @@ export const profile = {
     "Measuring carefully, analysing honestly and building with code — where physics meets software.",
   resumeUrl: "/resume.pdf",
 
+  /** Hero text (blurred label, typewriter line, pill buttons) */
+  heroIntro: {
+    label1: "Hey there, meet Nirmal,",
+    label2: "Physics graduate & Full Stack Developer from Surat",
+    typewriter: "Glad you stopped by. I measure carefully and build with code. So, what are we building?",
+    pills: [
+      { label: "See my work", href: "#experience" },
+      { label: "My physics side", href: "#physics" },
+      { label: "Skills & tools", href: "#skills" },
+      { label: "Download resume", href: "/resume.pdf", download: true },
+    ],
+  },
+
   /** Floating card in the hero */
   heroCard: {
     hello: "Hello there, visitor",
@@ -46,7 +59,7 @@ export const profile = {
   },
 
   /**
-   * 3D cartoon avatar (hero). Change colours / options to look more like you.
+   * 3D character in the hero. Change colours / options to look more like you.
    * hairStyle: "short" | "spiky" | "side"
    */
   avatar: {
@@ -56,7 +69,10 @@ export const profile = {
     eyes: "#2a1a10",
     beard: false,
     glasses: false,
-    shirt: "#8b5cf6",
+    shirt: "#ff7a59",
+    shirtAccent: "#ffe4d6",
+    pants: "#2b2d6e",
+    shoes: "#f8fafc",
   },
 
   /** Giant moving words behind the hero */
@@ -236,6 +252,14 @@ export const profile = {
     githubLabel: "github.com/NeeMu1017",
     location: "Surat, Gujarat",
   },
+
+  /** Short centre links in the navbar */
+  navShort: [
+    { label: "About", href: "#about" },
+    { label: "Physics", href: "#physics" },
+    { label: "Skills", href: "#skills" },
+    { label: "Work", href: "#experience" },
+  ],
 
   nav: [
     { label: "About", href: "#about" },
