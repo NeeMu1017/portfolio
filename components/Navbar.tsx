@@ -1,104 +1,102 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
-  const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const links = profile.navShort;
 
   useEffect(() => {
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
-      setScrolled(window.scrollY > 40);
-    };
+    const onScroll = () =>
+      setScrolled(window.scrollY > window.innerHeight * 0.6);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(`#${e.target.id}`);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    profile.nav.forEach((n) => {
-      const el = document.querySelector(n.href);
-      if (el) io.observe(el);
-    });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      io.disconnect();
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      {/* Scroll progress */}
-      <div
-        className="h-0.5 origin-left bg-gradient-to-r from-accent to-accent-2 shadow-[0_0_10px_var(--accent)]"
-        style={{ transform: `scaleX(${progress})` }}
-      />
-      <nav
-        className={`mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full px-5 py-3 transition-all duration-500 sm:mx-8 lg:mx-auto ${
-          scrolled ? "mx-3 border border-line bg-bg/60 shadow-2xl backdrop-blur-xl" : "mx-3 border border-transparent"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 text-white transition-colors duration-500 sm:px-8 sm:py-5 ${
+          scrolled ? "bg-[#0b0620]/70 backdrop-blur-md" : ""
         }`}
       >
-        <a href="#top" className="display text-2xl italic">
-          N<span className="text-accent">.</span>P
+        <a href="#top" className="flex items-center gap-3">
+          <span
+            className="text-[21px] tracking-tight sm:text-[26px]"
+            style={{ fontWeight: 600 }}
+          >
+            {profile.name}
+          </span>
+          <span
+            className="text-[25px] select-none sm:text-[30px]"
+            style={{ letterSpacing: "-0.02em" }}
+          >
+            ✳︎
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-1 text-sm md:flex">
-          {profile.nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className={`rounded-full px-3.5 py-1.5 transition-colors ${
-                  active === item.href ? "bg-accent/15 text-accent" : "text-muted hover:text-text"
-                }`}
-              >
-                {item.label}
+        <nav className="hidden text-[20px] md:flex lg:text-[23px]">
+          {links.map((l, i) => (
+            <Fragment key={l.href}>
+              <a href={l.href} className="transition-opacity hover:opacity-60">
+                {l.label}
               </a>
-            </li>
+              {i < links.length - 1 && <span>,&nbsp;</span>}
+            </Fragment>
           ))}
-        </ul>
+        </nav>
+
+        <a
+          href="#contact"
+          className="hidden text-[20px] underline underline-offset-2 transition-opacity hover:opacity-60 md:block lg:text-[23px]"
+        >
+          Get in touch
+        </a>
 
         <button
           type="button"
-          className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="relative z-[11] flex flex-col gap-[5px] md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span className={`h-px w-6 bg-text transition ${open ? "translate-y-[3.5px] rotate-45" : ""}`} />
-          <span className={`h-px w-6 bg-text transition ${open ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
+          <span
+            className={`h-[2px] w-6 bg-white transition duration-300 ${open ? "translate-y-[7px] rotate-45" : ""}`}
+          />
+          <span
+            className={`h-[2px] w-6 bg-white transition duration-300 ${open ? "opacity-0" : ""}`}
+          />
+          <span
+            className={`h-[2px] w-6 bg-white transition duration-300 ${open ? "-translate-y-[7px] -rotate-45" : ""}`}
+          />
         </button>
-      </nav>
+      </header>
 
-      {open && (
-        <ul
-          id="mobile-menu"
-          className="panel mx-3 mt-2 overflow-hidden p-3 md:hidden"
+      <div
+        className="fixed inset-0 z-[49] flex flex-col justify-center gap-8 bg-black/90 px-8 text-white backdrop-blur-md transition-opacity duration-300 md:hidden"
+        style={{ opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none" }}
+      >
+        {links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            className="text-[32px] font-medium"
+            onClick={() => setOpen(false)}
+          >
+            {l.label}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          className="text-[32px] font-medium underline"
+          onClick={() => setOpen(false)}
         >
-          {profile.nav.map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                className="display block px-3 py-2 text-3xl text-muted hover:text-accent"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </header>
+          Get in touch
+        </a>
+      </div>
+    </>
   );
 }
